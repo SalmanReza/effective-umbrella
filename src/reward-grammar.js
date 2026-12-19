@@ -371,7 +371,7 @@ export function forEachRewardLine(lang, fn, opts = {}) {
   lang = lang === 'bn' ? 'bn' : 'en';
   const seen = new Set();
   const runs = [];
-  const KEYS_OF = { fajr: ['fajr'], dhuhr: ['dhuhr'], jumuah: ['jumuah'], asr: ['asr'], maghrib: ['maghrib'], isha: ['isha'], duha: ['ishraq', 'duha'], awwabin: ['awwabin'], qiyam: ['qiyam'], tahajjud: ['tahajjud'], witr: ['witr'], tarawih: ['tarawih'], eid: ['eid_prayer'], other: ['other'], recovered: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'ishraq', 'duha', 'awwabin', 'qiyam', 'tahajjud', 'witr'], all_five: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] };
+  const KEYS_OF = { fajr: ['fajr'], dhuhr: ['dhuhr'], jumuah: ['jumuah'], asr: ['asr'], maghrib: ['maghrib'], isha: ['isha'], ishraq: ['ishraq'], duha: ['ishraq', 'duha'], awwabin: ['awwabin'], qiyam: ['qiyam'], tahajjud: ['tahajjud'], witr: ['witr'], tarawih: ['tarawih'], eid: ['eid_prayer'], other: ['other'], recovered: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'ishraq', 'duha', 'awwabin', 'qiyam', 'tahajjud', 'witr'], all_five: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] };
   for (const pool of opts.everyday ? EVERYDAY_POOLS : REWARD_POOLS) {
     for (const key of KEYS_OF[pool]) {
       const base = { friday: pool === 'jumuah', ramadan: pool === 'tarawih', eid: pool === 'eid' };
