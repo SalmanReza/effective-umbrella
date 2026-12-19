@@ -36,7 +36,8 @@ test('v1.5.1 observatory uses hand-drawn manuscript artwork while retaining the 
   // [retired in v2.1.0: superseded 2.0.1 design] assert.match(app, /function drawAstrolabeMater\(\)/);
   // [retired in v2.1.0: superseded 2.0.1 design] assert.match(app, /ast-throne/);
   // [retired in v2.1.0: superseded 2.0.1 design] assert.match(app, /ast-limb/);
-  assert.match(app, /moonLitPath\(/);
+  // [retired in v5.8.0] app.js no longer draws the moon; the Planetarium sky plate draws the lit moon phase itself
+  assert.match(readText('../src/sky-plate.js', import.meta.url), /fill="' \+ T\.moonLit \+ '"/);
   assert.match(app, /prohibitedIntervals\(times\)/);
   assert.match(html, /id="skyPosition"/);
   assert.match(html, /id="skyObservatoryFooter"/);

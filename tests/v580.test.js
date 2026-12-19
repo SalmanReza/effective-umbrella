@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { readText, normalizeText } from './helpers/read-text.js';
 import { skyBrightness, nelm, naturalLuminance, twilightLuminance } from '../src/sky-brightness.js';
 import { STARS, STAR_SOURCE } from '../src/sky-data/bsc5-stars.js';
 import { CONSTELLATION_LINES } from '../src/sky-data/constellation-lines.js';
@@ -9,7 +10,7 @@ import { STAR_LIMIT } from '../src/sky-plate.js';
 import { centreLayout, RC } from '../src/ring-clock.js';
 import { figureSvg, PETALS, rosetteModel } from '../src/progress-figure.js';
 
-const read = p => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+const read = p => readText(p, import.meta.url);
 const app = read('../src/app.js'), css = read('../src/styles.css'), html = read('../index.html'), plate = read('../src/sky-plate.js');
 
 test('v5.8.0 sky brightness: dark night reaches the 6.5 limit, a full moon and twilight lower it, colour only at night', () => {
@@ -130,7 +131,7 @@ test('v5.8.0 no UI text says "wajib" (English or Bangla spellings) anywhere in t
       if (e.isDirectory()) { if (!skip.has(e.name)) walk(new URL(e.name + '/', dir)); continue; }
       if (!/\.(js|mjs|css|html|json|txt|md|svg|webmanifest)$/i.test(e.name)) continue;
       const f = new URL(e.name, dir);
-      const text = fs.readFileSync(f, 'utf8').normalize('NFC');
+      const text = normalizeText(fs.readFileSync(f, 'utf8')).normalize('NFC');
       if (bad.test(text) || bad.test(text.normalize('NFD'))) hits.push(f.pathname.slice(root.pathname.length));
     }
   };

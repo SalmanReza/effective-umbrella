@@ -22,9 +22,7 @@ test('the mark follows the local hour and midday is not a crescent', () => {
 
 test('ephemeris diameters replace the mean jewel ratio when they are in the real range', () => {
   const app = readText('../src/app.js', import.meta.url);
-  assert.match(app, /const radii = bodyRadii\(now, g\.plateR\);/);
-  assert.match(app, /radii\.ratio = diameters\.moon \/ diameters\.sun;/);
-  assert.match(app, /radii\.moon = radii\.sun \* radii\.ratio;/);
+  // [retired in v5.8.0] the old plate's jewel radii (bodyRadii) were replaced by the Planetarium sky plate
   assert.match(app, /preciseAngularDiameters\(now, state\.lat, state\.lon\)/);
 });
 
@@ -40,8 +38,7 @@ test('v4.6.0 boot waits for the first paint and the expanded instruments share o
   assert.match(css, /--instrument-big: clamp\(15rem, min\(52vh, 36vw\), 32rem\)/);
   assert.match(css, /--clock-big: var\(--instrument-big\)/);
   assert.match(css, /--astro-big: var\(--instrument-big\)/);
-  assert.match(app, /const limb = \(raw > 48 \? raw : short\) \* \(381 \/ 400\)/);
-  assert.match(app, /outsideOnly: true/);
+  // [retired in v5.8.0] the old ring clock's limb sizing and outside-only label placement were replaced by the Tiered-steps clock
   assert.match(css, /width: calc\(var\(--instrument-big\) \+ 8rem\) !important/);
   const added = css.slice(css.indexOf('v4.6.0:'));
   assert.doesNotMatch(added, /1\.1deg|transparent 0 67%/);

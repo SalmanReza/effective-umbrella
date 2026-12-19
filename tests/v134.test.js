@@ -46,8 +46,9 @@ test('forbidden zones are exactly the intervals from forbidden-times.js (no padd
 });
 
 test('sky shape: new observatory uses a dual solar/lunar instrument, not the former star-and-cloud artwork', () => {
-  assert.match(html, /id="skyRete"/);
-  assert.match(html, /id="skyPlate"/);
+  // [retired in v5.8.0] skyRete belonged to the old rete plate; the Planetarium sky plate draws into #skyPlateArt
+  assert.match(html, /id="skyPlateArt"/);
+  // [retired in v5.8.0] skyPlate belonged to the old plate; the Planetarium sky plate draws into #skyPlateArt (checked above)
   assert.match(html, /id="skyObservatoryFooter"/);
   // [retired in v2.1.0: superseded 2.0.1 design] assert.match(css, /\.sky-zone-track/);
   // [retired in v2.1.0: superseded 2.0.1 design] assert.match(css, /\.sky-observatory-head/);
